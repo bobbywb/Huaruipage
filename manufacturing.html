@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能制造｜中科华瑞</title>
+  <meta name="description" content="广东中科华瑞智能科技有限公司提供 AI 赋能的智能制造系统解决方案：智能产线规划、模块化自适应工装、机器人自适应焊接、自主配置式总控软件、车间数字化管控与 AI 工艺流程优化。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="中科华瑞">
+  <meta property="og:title" content="智能制造｜中科华瑞">
+  <meta property="og:description" content="广东中科华瑞智能科技有限公司提供 AI 赋能的智能制造系统解决方案：智能产线规划、模块化自适应工装、机器人自适应焊接、自主配置式总控软件与 AI 工艺流程优化。">
+  <meta name="theme-color" content="#06110f">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="manufacturing">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.4 4-2 1.5a14 14 0 0 0 6.3 6.3l1.5-2 4 1.4v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.6 3.1 7.7 7.5 9 4.4-1.3 7.5-4.4 7.5-9V6L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 8-6.2 1.6L10 19 5 3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="中科华瑞首页">
+        <img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-cn">中科华瑞</span><span class="brand-en">HUARUI · FLUID ENGINEERING</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="liquid-cooling.html">液冷业务</a>
+        <a href="manufacturing.html" class="is-active">智能制造</a>
+        <a href="about.html">关于我们</a>
+        <a href="#contact">联系我们</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact">预约技术交流 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="移动端导航">
+      <a href="index.html"><span>01</span>首页</a>
+      <a href="liquid-cooling.html"><span>02</span>液冷业务</a>
+      <a href="manufacturing.html" class="is-active"><span>03</span>智能制造</a>
+      <a href="about.html"><span>04</span>关于我们</a>
+      <a href="#contact"><span>05</span>联系我们</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <span>广东中科华瑞智能科技有限公司</span>
+      <a href="tel:18852880069">智能制造 · 李建 188 5288 0069</a>
+      <a href="mailto:wangbo@i-huarui.com">wangbo@i-huarui.com</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ========== PAGE HERO ========== -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>智能制造</span></nav>
+            <span class="eyebrow">Intelligent Manufacturing · AI-Empowered</span>
+            <h1><span class="line">让制造，</span><span class="line">更<em>确定</em>。</span></h1>
+            <p class="lead">广东中科华瑞智能科技有限公司致力于打造新一代 AI 赋能的智能制造系统解决方案，助力企业提质、降本、增效。从智能产线规划到 AI 工艺流程优化，把工程经验沉淀为可复用的系统能力。</p>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-lg" href="#solutions">查看解决方案 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+              <a class="btn btn-ghost btn-lg" href="#contact">聊聊项目需求 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+            <ul class="page-hero-facts">
+              <li><strong>05<em>大</em></strong>主营业务方向</li>
+              <li><strong>04<em>类</em></strong>核心解决方案</li>
+              <li><strong>09<em>大</em></strong>行业领域应用</li>
+            </ul>
+          </div>
+          <div class="reveal-right">
+            <div class="hero-wide">
+              <img src="assets/img/factory-plan.webp" alt="智能制造车间：轨道输送线、机器人与焊接工位" width="1600" height="1192">
+              <div class="hero-float-stat"><strong>AI+</strong><span>智能装备 × 智能制造</span></div>
+              <div class="hero-wide-caption">
+                <div><strong>智能产线 · 从单元到整线</strong>轨道输送、机器人工作站与数字化管控协同</div>
+                <span>资料图片</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SUBNAV ========== -->
+    <nav class="subnav" aria-label="智能制造页内导航">
+      <div class="container subnav-inner">
+        <span class="subnav-label">ON THIS PAGE</span>
+        <a href="#overview">五个方向</a>
+        <a href="#solutions">解决方案</a>
+        <a href="#planning">产线规划</a>
+        <a href="#equipment">智能装备</a>
+        <a href="#software">总控软件</a>
+        <a href="#ai">AI 工艺优化</a>
+        <a href="#industries">服务行业</a>
+      </div>
+    </nav>
+
+    <!-- ========== OVERVIEW / 五个方向 ========== -->
+    <section class="section mfg-layers" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow">01 / Five Directions</span>
+            <h2 class="section-title">五个方向，<br>一条智能制造<em>主线</em>。</h2>
+          </div>
+          <div class="section-head-aside reveal" style="--d:.12s">
+            <p>智能制造不是单点设备的堆叠，而是从信息化、数字化、自动化、智能化到智慧化的逐层贯通。点击左侧方向，查看华瑞的落地内容。</p>
+          </div>
+        </div>
+
+        <div class="tabs tabs-light reveal" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="智能制造五个方向">
+            <button class="tab-btn" type="button" role="tab" id="mfg-tab-1" aria-controls="mfg-panel-1" aria-selected="true" data-ghost="01"><span class="num">01</span>企业信息化<span class="tab-hint">Informatize</span></button>
+            <button class="tab-btn" type="button" role="tab" id="mfg-tab-2" aria-controls="mfg-panel-2" aria-selected="false" tabindex="-1" data-ghost="02"><span class="num">02</span>车间数字化<span class="tab-hint">Digitalize</span></button>
+            <button class="tab-btn" type="button" role="tab" id="mfg-tab-3" aria-controls="mfg-panel-3" aria-selected="false" tabindex="-1" data-ghost="03"><span class="num">03</span>产线自动化<span class="tab-hint">Automate</span></button>
+            <button class="tab-btn" type="button" role="tab" id="mfg-tab-4" aria-controls="mfg-panel-4" aria-selected="false" tabindex="-1" data-ghost="04"><span class="num">04</span>单元智能化<span class="tab-hint">Intelligent Cell</span></button>
+            <button class="tab-btn" type="button" role="tab" id="mfg-tab-5" aria-controls="mfg-panel-5" aria-selected="false" tabindex="-1" data-ghost="05"><span class="num">05</span>工厂智慧化<span class="tab-hint">Smart Plant</span></button>
+          </div>
+          <div class="tab-panels">
+            <span class="tab-ghost" aria-hidden="true">01</span>
+
+            <div class="tab-panel is-active" id="mfg-panel-1" role="tabpanel" aria-labelledby="mfg-tab-1">
+              <span class="tab-kicker">Direction 01 / Enterprise Informatization</span>
+              <h3>打通业务数据壁垒，<br>实现全流程协同。</h3>
+              <p>把研发、工艺、计划、生产、质量与仓储的数据连成一条线，让订单、图纸、工艺与现场状态在同一套数据口径下流转，为后续的数字化与智能化打底。</p>
+              <ul class="tab-items">
+                <li>业务数据梳理与主数据统一</li>
+                <li>工艺与生产计划协同</li>
+                <li>质量数据采集与追溯</li>
+                <li>与产线 MES、WMS / WCS 对接</li>
+              </ul>
+              <div class="tab-deliver"><span>KEY OUTPUT</span><span class="tag tag-mint">数据流梳理</span><span class="tag">系统接口方案</span><span class="tag">主数据规范</span><span class="tag">实施路线</span></div>
+            </div>
+
+            <div class="tab-panel" id="mfg-panel-2" role="tabpanel" aria-labelledby="mfg-tab-2" hidden>
+              <span class="tab-kicker">Direction 02 / Workshop Digitalization</span>
+              <h3>构建数字孪生场景，<br>动态管控生产状态。</h3>
+              <p>以装焊车间、切割车间等场景为对象，把设备状态、工位节拍、质量记录与物流信息映射到数字化管控平台，让管理者看见真实的生产进度与异常。</p>
+              <ul class="tab-items">
+                <li>装焊车间数字化管控平台</li>
+                <li>智能切割车间总控系统</li>
+                <li>产线 MES / WMS / WCS 立库系统</li>
+                <li>设备状态与生产节拍可视化</li>
+              </ul>
+              <div class="tab-deliver"><span>KEY OUTPUT</span><span class="tag tag-mint">管控平台</span><span class="tag">数字孪生场景</span><span class="tag">看板与报表</span><span class="tag">异常预警</span></div>
+            </div>
+
+            <div class="tab-panel" id="mfg-panel-3" role="tabpanel" aria-labelledby="mfg-tab-3" hidden>
+              <span class="tab-kicker">Direction 03 / Line Automation</span>
+              <h3>设备联动自动运行，<br>精准把控生产节奏。</h3>
+              <p>围绕焊接、切割、搬运与装配等工序，把机器人、变位机、工装、输送与检测设备组织成连续运行的自动化产线，减少等待与人工转运。</p>
+              <ul class="tab-items">
+                <li>智能产线规划与系统集成</li>
+                <li>机器人工作站与工装联动</li>
+                <li>AGV 与复合机器人应用</li>
+                <li>一般工业无人产线集成</li>
+              </ul>
+              <div class="tab-deliver"><span>KEY OUTPUT</span><span class="tag tag-mint">产线方案</span><span class="tag">设备联调</span><span class="tag">节拍验证</span><span class="tag">验收交付</span></div>
+            </div>
+
+            <div class="tab-panel" id="mfg-panel-4" role="tabpanel" aria-labelledby="mfg-tab-4" hidden>
+              <span class="tab-kicker">Direction 04 / Intelligent Cell</span>
+              <h3>单设备自主感知，<br>按需调整作业模式。</h3>
+              <p>让焊接、切割等单元具备感知与自适应能力：通过主动光源熔池视觉、智能焊接节气管控与自适应工装，使设备随工件状态调整作业参数。</p>
+              <ul class="tab-items">
+                <li>机器人自适应焊接系统</li>
+                <li>机器人激光切割、打磨、喷涂系统</li>
+                <li>主动光源熔池视觉</li>
+                <li>智能焊接节气管控系统</li>
+              </ul>
+              <div class="tab-deliver"><span>KEY OUTPUT</span><span class="tag tag-mint">智能单元</span><span class="tag">感知与自适应</span><span class="tag">工艺参数库</span><span class="tag">单元联调</span></div>
+            </div>
+
+            <div class="tab-panel" id="mfg-panel-5" role="tabpanel" aria-labelledby="mfg-tab-5" hidden>
+              <span class="tab-kicker">Direction 05 / Smart Plant</span>
+              <h3>整合全要素数据，<br>实现全局智能决策。</h3>
+              <p>在信息化、数字化与自动化的基础上，把工艺知识、设备数据与经营指标汇聚起来，用 AI 工艺优化与数据反馈支撑持续改进。</p>
+              <ul class="tab-items">
+                <li>工艺专家数据库与知识沉淀</li>
+                <li>AI 工艺流程优化与流程再造</li>
+                <li>全要素数据看板与决策支持</li>
+                <li>持续改进闭环</li>
+              </ul>
+              <div class="tab-deliver"><span>KEY OUTPUT</span><span class="tag tag-mint">工艺知识库</span><span class="tag">优化建议</span><span class="tag">决策看板</span><span class="tag">改进闭环</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SOLUTIONS ========== -->
+    <section class="section mfg-solutions" id="solutions">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow">02 / Solution Portfolio</span>
+            <h2 class="section-title">四类解决方案，<br>从单点设备到<em>整线能力</em>。</h2>
+          </div>
+          <div class="section-head-aside reveal" style="--d:.12s">
+            <p>智能产线规划、智能装备、自主配置式总控软件与 AI 工艺流程优化，既可分项实施，也可按整厂或整线目标组合交付。</p>
+          </div>
+        </div>
+
+        <!-- A. 智能产线规划 -->
+        <div class="solution-block" id="planning">
+          <div class="solution-head reveal">
+            <div>
+              <span class="eyebrow">Solution A / Line Planning</span>
+              <h2>智能产线规划</h2>
+            </div>
+            <p>基于模型及数据驱动的产线规划：从产品工艺与产能目标出发，完成工位划分、设备选型、物流走向与节拍仿真，覆盖智能化单元到无人产线的系统集成与交付。</p>
+          </div>
+
+          <div class="mfg-two-col reveal">
+            <div class="solution-media">
+              <img src="assets/img/factory-digital.webp" alt="智能产线布局示意图：环形拼焊、打磨、检测、线边仓与激光切割等工位" loading="lazy" width="1800" height="1058">
+              <div class="media-caption">
+                <strong>以模型与数据驱动产线规划</strong>
+                <span>LAYOUT CONCEPT / 资料图片</span>
+              </div>
+            </div>
+            <div class="mfg-panel">
+              <h3>先算清楚，再建起来。</h3>
+              <p>产线规划决定后续数年的效率与柔性。我们把工艺、节拍、物流与设备接口放在同一个模型里推演，把问题暴露在方案阶段，而不是投产之后。</p>
+              <ul class="module-list">
+                <li><span>01</span>产品工艺与产能目标梳理</li>
+                <li><span>02</span>工位划分、设备选型与布局规划</li>
+                <li><span>03</span>节拍、物流与仿真验证</li>
+                <li><span>04</span>智能化单元与无人产线系统集成</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flow-row reveal">
+            <div class="flow-step"><span class="fs-num">STEP 01</span><h4>工艺与产能调研</h4><p>梳理产品谱系、工艺路线、质量要求与产能目标。</p></div>
+            <div class="flow-step"><span class="fs-num">STEP 02</span><h4>模型化产线规划</h4><p>基于模型与数据完成布局、设备选型与节拍测算。</p></div>
+            <div class="flow-step"><span class="fs-num">STEP 03</span><h4>智能化单元设计</h4><p>机器人工作站、工装、输送与检测单元协同设计。</p></div>
+            <div class="flow-step"><span class="fs-num">STEP 04</span><h4>集成、调试与交付</h4><p>设备联调、节拍验证、人员培训与验收移交。</p></div>
+          </div>
+        </div>
+
+        <!-- B. 智能装备 -->
+        <div class="solution-block" id="equipment">
+          <div class="solution-head reveal">
+            <div>
+              <span class="eyebrow">Solution B / Smart Equipment</span>
+              <h2>智能装备与工装</h2>
+            </div>
+            <p>围绕焊接、切割、搬运与装配工序，提供从超高精度工装到机器人自适应系统的装备与单元，让设备能够随工件与工况变化按需调整。</p>
+          </div>
+
+          <div class="mfg-two-col reveal">
+            <div class="mfg-panel">
+              <h3>柔性自适应，<br>让换型不再靠停机。</h3>
+              <p>模块化自适应工装夹具、柔性随行切割工装与搬运夹具，针对多品种、小批量与频繁换型的生产场景设计；配合机器人自适应焊接、激光切割、打磨与喷涂系统，形成可复用的智能单元。</p>
+              <ul class="module-list">
+                <li><span>01</span>超高精度焊接工装</li>
+                <li><span>02</span>柔性自适应焊接工装</li>
+                <li><span>03</span>柔性随行切割工装</li>
+                <li><span>04</span>搬运工装夹具及抓手</li>
+                <li><span>05</span>模块化自适应工装夹具</li>
+              </ul>
+            </div>
+            <div class="solution-media">
+              <img src="assets/img/factory-fixture.webp" alt="多轴柔性工装夹具与驱动机构（资料图片）" loading="lazy" width="1600" height="882">
+              <div class="media-caption">
+                <strong>模块化自适应工装夹具</strong>
+                <span>FLEXIBLE FIXTURE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="equip-grid reveal" style="margin-top:16px">
+            <div class="equip-card"><span class="eq-num">E—01 / WELDING CELL</span><h4>机器人自适应焊接系统</h4><p>面向复杂焊缝的机器人焊接单元，结合自适应工装与工艺参数库，提升焊缝一致性与换型效率。</p></div>
+            <div class="equip-card"><span class="eq-num">E—02 / LASER CUTTING</span><h4>机器人激光切割系统</h4><p>机器人激光切割与柔性随行切割工装配合，适配多规格工件的切割与修边作业。</p></div>
+            <div class="equip-card"><span class="eq-num">E—03 / GRINDING &amp; COATING</span><h4>打磨、喷涂机器人系统</h4><p>将打磨与喷涂工序交由机器人单元完成，减少粉尘、漆雾环境对人员的影响。</p></div>
+            <div class="equip-card"><span class="eq-num">E—04 / VISION</span><h4>主动光源熔池视觉</h4><p>智能化部件：通过主动光源成像获取熔池状态，为焊接过程监测与参数优化提供依据。</p></div>
+            <div class="equip-card"><span class="eq-num">E—05 / GAS CONTROL</span><h4>智能焊接节气管控系统</h4><p>按焊接工况对保护气进行节流与管控，兼顾焊接质量与气体消耗。</p></div>
+            <div class="equip-card"><span class="eq-num">E—06 / AGV + ROBOT</span><h4>AGV + 复合机器人应用</h4><p>面向焊接、搬运及装配环节的移动复合机器人应用，打通工位之间的物流衔接。</p></div>
+            <div class="equip-card"><span class="eq-num">E—07 / UNMANNED LINE</span><h4>一般工业无人产线</h4><p>面向一般工业场景的无人产线集成：设备联动、自动上下料与过程监控。</p></div>
+            <div class="equip-card"><span class="eq-num">E—08 / DIGITAL PLATFORM</span><h4>数字化管控平台</h4><p>装焊车间数字化管控平台：把设备、工位与质量数据汇聚到统一看板，支撑现场管理。</p></div>
+            <div class="equip-card"><span class="eq-num">E—09 / HYDRAULIC</span><h4>液压部件与液压系统</h4><p>液压部件与鼓胀等液压系统的设计、集成与交付能力，构成华瑞流体工程的能力底座。</p></div>
+          </div>
+
+          <div class="boundary reveal">
+            <span class="b-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> 说明</span>
+            <p>装备配置、工装方案与系统组成需按客户产品、工艺与现场条件评估确定；<strong>本页不承诺固定参数、节拍与交期</strong>，具体以技术方案与合同约定为准。</p>
+          </div>
+        </div>
+
+        <!-- C. 自主配置式总控软件 -->
+        <div class="solution-block" id="software">
+          <div class="solution-head reveal">
+            <div>
+              <span class="eyebrow">Solution C / Control Software</span>
+              <h2>自主配置式<br>总控软件系统</h2>
+            </div>
+            <p>面向数字化焊接车间、智能切割车间与产线物流，提供可自主配置的总控软件与立库系统，让总控、分控与 PLC 执行层协同工作。</p>
+          </div>
+
+          <div class="mfg-two-col reveal">
+            <div class="solution-media">
+              <img src="assets/img/factory-smart.webp" alt="机器人与车间数据平台协同的概念示意图" loading="lazy" width="1600" height="1067">
+              <div class="media-caption">
+                <strong>总控、分控与执行层协同</strong>
+                <span>概念示意 · 非实景</span>
+              </div>
+            </div>
+            <div class="mfg-panel">
+              <h3>总控 — 分控 — PLC，<br>三层架构清晰落地。</h3>
+              <p>总控负责计划、调度与数据汇总，分控负责区域或工位协同，PLC 执行控制系统负责设备动作。自主配置的方式让不同产线可以复用同一套软件底座。</p>
+              <div class="console" aria-hidden="true">
+                <div class="console-bar"><span><i></i>CONTROL ARCHITECTURE / 架构示意</span><span>示意</span></div>
+                <div class="console-body">
+                  <div class="console-kpis">
+                    <div class="console-kpi"><span>LAYER 01</span><strong>总控</strong></div>
+                    <div class="console-kpi"><span>LAYER 02</span><strong>分控</strong></div>
+                    <div class="console-kpi"><span>LAYER 03</span><strong>PLC</strong></div>
+                    <div class="console-kpi"><span>LAYER 04</span><strong>执行</strong></div>
+                  </div>
+                  <div class="console-chart">
+                    <span>DATA FLOW / 数据流</span>
+                    <div class="console-bars"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:68%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:66%"></i></div>
+                  </div>
+                </div>
+                <p class="console-note">总控 / 分控 / PLC 执行控制系统；界面为架构示意，非实际软件截图</p>
+              </div>
+              <div class="brain-tags">
+                <div class="brain-tag"><strong>数字化焊接车间管控平台</strong><span>焊接车间计划、设备与质量数据统一管理</span></div>
+                <div class="brain-tag"><strong>智能切割车间总控系统</strong><span>切割任务调度、设备联动与运行监控</span></div>
+                <div class="brain-tag"><strong>产线 MES</strong><span>工单、工艺、质量与生产过程追溯</span></div>
+                <div class="brain-tag"><strong>WMS / WCS 立库系统</strong><span>仓储管理与设备调度，衔接产线物流</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. AI 工艺流程优化 -->
+        <div class="solution-block" id="ai">
+          <div class="solution-head reveal">
+            <div>
+              <span class="eyebrow">Solution D / AI Process Optimization</span>
+              <h2>AI 工艺流程优化</h2>
+            </div>
+            <p>形成了面向数据与模型驱动的工艺流程智能优化技术：以工艺专家数据库为基础，通过案例匹配与快速推理，一键生成工艺参数并下发生产。</p>
+          </div>
+
+          <div class="mfg-two-col reveal">
+            <div class="mfg-panel">
+              <h3>把老师傅的经验，<br>变成可复用的工艺能力。</h3>
+              <p>将企业工艺设计规范、历史工艺卡与专家经验结构化沉淀，系统按产品信息与工艺规划要求匹配案例、推理参数，减少重复设计与人工翻查。</p>
+              <div class="ai-loop">
+                <div class="ai-node"><span>DATA 01</span><strong>工艺专家数据库</strong><small>沉淀工艺规则、参数与典型案例</small></div>
+                <div class="ai-node"><span>MATCH 02</span><strong>案例匹配 / 模糊匹配</strong><small>按产品与工艺特征检索相似方案</small></div>
+                <div class="ai-node"><span>GENERATE 03</span><strong>一键生成工艺参数</strong><small>快速推理并支持高效编辑</small></div>
+                <div class="ai-node"><span>FEEDBACK 04</span><strong>工艺卡下发与反馈</strong><small>进入生产，数据回流持续优化</small></div>
+              </div>
+              <p class="ai-quote">“一键成工艺参数，设计效率提升 100%。”
+                <small>数据口径来自公司简介资料；实际效果随工艺类型、数据基础与实施范围而异。</small>
+              </p>
+            </div>
+            <div class="solution-media">
+              <img src="assets/img/factory-engine.webp" alt="航空发动机与平板端工艺数据界面的概念示意图" loading="lazy" width="1600" height="987">
+              <div class="media-caption">
+                <strong>工艺数据驱动生产</strong>
+                <span>概念示意 · 非实景</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-row reveal">
+            <div class="flow-step"><span class="fs-num">INPUT</span><h4>产品信息与工艺规划</h4><p>导入零件、材料、焊缝与质量要求。</p></div>
+            <div class="flow-step"><span class="fs-num">MATCH</span><h4>案例匹配与推理</h4><p>模糊匹配与案例匹配结合，快速形成候选工艺。</p></div>
+            <div class="flow-step"><span class="fs-num">OUTPUT</span><h4>一键生成工艺卡</h4><p>按企业工艺设计规范输出规范化工艺文件。</p></div>
+            <div class="flow-step"><span class="fs-num">LOOP</span><h4>生产反馈与优化</h4><p>现场数据回流，持续完善专家数据库。</p></div>
+          </div>
+
+          <div class="boundary reveal">
+            <span class="b-label"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> 路径规划</span>
+            <p>智能规划机器人路径，<strong>覆盖 KUKA、ABB、发那科等主流焊接机器人</strong>；支持工艺专家数据库、工艺优化与流程再造。具体适配范围以现场机器人品牌、型号与接口评估为准。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INDUSTRIES ========== -->
+    <section class="section industries" id="industries">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow">03 / Industries</span>
+            <h2 class="section-title">在九个行业里，<br>把方案<em>落到产线</em>。</h2>
+          </div>
+          <div class="section-head-aside reveal" style="--d:.12s">
+            <p>团队的智能产品与智能制造解决方案，已经在以下行业领域落地应用。不同行业的焊缝、材料与节拍要求各异，方案从工艺调研开始，而不是从一套标准模板开始。</p>
+          </div>
+        </div>
+
+        <div class="industry-grid reveal">
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">01</span><span class="industry-en">AEROSPACE</span></div>
+            <h3>航空航天</h3>
+            <p>高强轻质结构件焊接、切割与装配工装，对精度与一致性要求高。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">02</span><span class="industry-en">AERO ENGINE</span></div>
+            <h3>航发动力</h3>
+            <p>复杂机匣、管路与承力结构的焊接工艺与自适应工装需求。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">03</span><span class="industry-en">ORDNANCE</span></div>
+            <h3>兵器工业</h3>
+            <p>多品种、小批量的柔性焊接与装配单元，强调换型效率与过程追溯。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">04</span><span class="industry-en">PETROCHEMICAL</span></div>
+            <h3>石油化工</h3>
+            <p>压力容器、管道与重型结构的焊接自动化与质量记录。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">05</span><span class="industry-en">RAIL</span></div>
+            <h3>轨道车辆</h3>
+            <p>车体、转向架等大型结构件的焊接工装与产线节拍规划。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">06</span><span class="industry-en">MARINE</span></div>
+            <h3>船舶海工</h3>
+            <p>大尺度结构焊接、切割与现场作业的自动化单元需求。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">07</span><span class="industry-en">AUTOMOTIVE</span></div>
+            <h3>汽车工业</h3>
+            <p>车身与零部件焊接、搬运、装配的机器人与 AGV 复合应用。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">08</span><span class="industry-en">PAPER MACHINERY</span></div>
+            <h3>造纸机械</h3>
+            <p>大型辊体、机架等重型件的焊接与加工工装配套。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="industry" href="#contact">
+            <div class="industry-top"><span class="industry-num">09</span><span class="industry-en">PRESSURE VESSEL</span></div>
+            <h3>承压容器</h3>
+            <p>承压焊缝的焊接工艺、质量追溯与试压相关工程能力。</p>
+            <svg class="icon industry-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+
+        <div class="callout-dark reveal">
+          <div>
+            <h3>把这套制造能力，带到你的车间。</h3>
+            <p>告诉我们你的产品、工艺与产能目标，我们从工艺调研与产线诊断开始，一起判断哪些环节值得先改、怎么改、如何验证。</p>
+          </div>
+          <a class="btn btn-primary" href="#contact">聊聊你的项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal-left">
+            <span class="eyebrow">04 / Let's Talk</span>
+            <h2 class="contact-title">从一次<br><em>工艺交流</em>开始。</h2>
+            <p class="contact-lead">无论是新建智能产线、改造既有焊接与切割单元，还是希望把工艺经验沉淀为可复用的数据资产，欢迎联系华瑞智能制造团队。我们从产品、工艺与现场条件聊起。</p>
+            <div class="contact-tags">
+              <span class="tag tag-dot">产线诊断</span>
+              <span class="tag tag-dot">方案交流</span>
+              <span class="tag tag-dot">工装与单元</span>
+              <span class="tag tag-dot">软件与 AI 工艺</span>
+            </div>
+            <div class="people">
+              <div class="person">
+                <div>
+                  <div class="person-role">智能制造 · 商务联系</div>
+                  <div class="person-name">李建 <small>项目合作</small></div>
+                </div>
+                <div class="person-links">
+                  <a href="tel:18852880069">188 5288 0069</a>
+                  <span class="muted">智能制造系统解决方案</span>
+                </div>
+              </div>
+              <div class="person">
+                <div>
+                  <div class="person-role">液冷业务 · 商务合作</div>
+                  <div class="person-name">王波 <small>战略规划 / 销售负责人</small></div>
+                </div>
+                <div class="person-links">
+                  <a href="tel:13952029736">139 5202 9736</a>
+                  <a href="mailto:wangbo@i-huarui.com">wangbo@i-huarui.com</a>
+                </div>
+              </div>
+            </div>
+            <div class="address-card">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+              <div><b>广东中科华瑞智能科技有限公司</b>广东省佛山市南海区狮山镇力合科技园 11 栋 503 室</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="广东省佛山市南海区狮山镇力合科技园 11 栋 503 室" data-copy-label="公司地址" style="margin-top:20px"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> 复制公司地址</button>
+          </div>
+
+          <div class="contact-form reveal-right" style="--d:.1s">
+            <div class="form-head">
+              <div>
+                <h3>告诉我们你的项目需求</h3>
+                <p>带 * 为必填项。提交后生成发往 wangbo@i-huarui.com 的邮件草稿，由您确认发送。</p>
+              </div>
+              <span class="form-badge">PROJECT BRIEF</span>
+            </div>
+            <form id="contactForm" novalidate data-recipient="wangbo@i-huarui.com">
+              <div class="form-grid">
+                <div class="field">
+                  <input id="m-name" name="name" type="text" placeholder=" " autocomplete="name" maxlength="40" required>
+                  <label for="m-name">姓名 *</label>
+                  <span class="field-error"></span>
+                </div>
+                <div class="field">
+                  <input id="m-company" name="company" type="text" placeholder=" " autocomplete="organization" maxlength="80">
+                  <label for="m-company">公司名称</label>
+                  <span class="field-error"></span>
+                </div>
+                <div class="field">
+                  <input id="m-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" maxlength="22" required>
+                  <label for="m-phone">联系电话 *</label>
+                  <span class="field-error"></span>
+                </div>
+                <div class="field">
+                  <input id="m-email" name="email" type="email" placeholder=" " autocomplete="email" maxlength="80">
+                  <label for="m-email">电子邮箱</label>
+                  <span class="field-error"></span>
+                </div>
+                <div class="field full">
+                  <select id="m-direction" name="direction" required>
+                    <option value="" disabled selected></option>
+                    <option value="智能产线规划 / 无人产线">智能产线规划 / 无人产线</option>
+                    <option value="模块化自适应工装夹具">模块化自适应工装夹具</option>
+                    <option value="机器人自适应焊接 / 切割 / 打磨 / 喷涂单元">机器人自适应焊接 / 切割 / 打磨 / 喷涂单元</option>
+                    <option value="总控软件 / 车间数字化管控 / MES / WMS">总控软件 / 车间数字化管控 / MES / WMS</option>
+                    <option value="AI 工艺流程优化">AI 工艺流程优化</option>
+                    <option value="液压部件与液压系统">液压部件与液压系统</option>
+                    <option value="液冷产品与技术服务">液冷产品与技术服务</option>
+                    <option value="其他合作">其他合作</option>
+                  </select>
+                  <label for="m-direction">合作方向 *</label>
+                  <svg class="icon select-caret" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+                  <span class="field-error"></span>
+                </div>
+                <div class="field full">
+                  <textarea id="m-message" name="message" placeholder=" " rows="4" maxlength="500" required></textarea>
+                  <label for="m-message">需求描述 *（产品与工艺、产能目标、现场条件等，500 字以内）</label>
+                  <span class="field-error"></span>
+                </div>
+              </div>
+              <label class="form-consent">
+                <input type="checkbox" name="consent" required>
+                <span>我同意华瑞团队仅将以上信息用于本次业务沟通，不用于其他用途。</span>
+              </label>
+              <div class="form-foot">
+                <button class="btn btn-dark form-submit" type="submit">生成邮件草稿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+                <span class="form-note" style="margin-top:0">提交后将在您的邮件客户端生成一封发往 <strong>wangbo@i-huarui.com</strong> 的邮件草稿，需由您点击“发送”；本网站不保存表单数据。</span>
+              </div>
+              <div class="form-result" hidden>
+                <p class="form-result-title">邮件草稿已生成，请在邮件客户端中点击“发送”</p>
+                <p class="form-result-text">收件人：<b class="form-result-to">wangbo@i-huarui.com</b><br>主题：<span class="form-result-subject"></span></p>
+                <div class="form-result-actions">
+                  <a class="btn btn-sm btn-dark form-result-mailto" href="mailto:wangbo@i-huarui.com">重新打开邮件客户端</a>
+                  <button class="copy-btn form-result-copy" type="button" data-copy="" data-copy-label="需求全文（含收件人与主题）"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> 复制需求全文</button>
+                  <button class="copy-btn" type="button" data-copy="wangbo@i-huarui.com" data-copy-label="邮箱地址 wangbo@i-huarui.com"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> 复制邮箱地址</button>
+                </div>
+              </div>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="footer-brand" href="index.html" aria-label="中科华瑞首页">
+            <img src="assets/img/logo-mark.png" alt="" width="42" height="42">
+            <span class="brand-text"><span class="brand-cn">中科华瑞</span><span class="brand-en">HUARUI · FLUID ENGINEERING</span></span>
+          </a>
+          <p class="footer-desc">以流体工程为底座，以智能装备与数字化能力为延伸，为算力基础设施与先进制造提供可靠、可交付、可验证的系统方案。</p>
+          <div class="footer-tags"><span>流体系统工程</span><span>液冷产品与服务</span><span>智能制造</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>智能制造</h4>
+          <a href="#overview">五个方向</a>
+          <a href="#planning">智能产线规划</a>
+          <a href="#equipment">智能装备与工装</a>
+          <a href="#software">总控软件</a>
+          <a href="#ai">AI 工艺优化</a>
+        </div>
+        <div class="footer-col">
+          <h4>公司</h4>
+          <a href="index.html">首页</a>
+          <a href="liquid-cooling.html">液冷业务</a>
+          <a href="about.html">关于中科华瑞</a>
+          <a href="#contact">联系我们</a>
+        </div>
+        <div class="footer-col f-contact">
+          <h4>Contact / 联系我们</h4>
+          <a href="tel:18852880069">李建　188 5288 0069</a>
+          <a href="tel:13952029736">王波　139 5202 9736</a>
+          <a href="mailto:wangbo@i-huarui.com">wangbo@i-huarui.com</a>
+          <p>广东省佛山市南海区狮山镇力合科技园 11 栋 503 室</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">说明：本页所述智能制造解决方案与装备配置需按客户产品、工艺与现场条件评估确定，具体范围、参数、节拍与交付周期以技术方案及合同约定为准。液冷产品与服务处于能力迁移、样件验证与市场导入阶段，以项目评估与技术协议为准。</p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 广东中科华瑞智能科技有限公司. All rights reserved.</span>
+        <span><a href="index.html">首页</a>　·　<a href="liquid-cooling.html">液冷业务</a>　·　<a href="manufacturing.html">智能制造</a>　·　<a href="about.html">关于我们</a></span>
+      </div>
+      <div class="footer-word" aria-hidden="true">HUARUI</div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

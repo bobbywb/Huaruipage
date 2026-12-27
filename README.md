@@ -40,12 +40,26 @@ python -m http.server 4173 --bind 127.0.0.1
 
 如需改为"填写即入库"的真实提交（腾讯文档收集表、表单服务或自建接口），需要另行提供账号/接口并修改 `assets/js/main.js` 中 `Contact form` 段落与各页表单的 `data-recipient`。
 
-## 部署说明
+## 部署说明（已上线）
 
-- 站点为纯静态，任意静态托管均可直接使用（Nginx、对象存储、Vercel、Netlify、GitHub Pages 等）。
-- 已包含 `.nojekyll`，部署到 GitHub Pages 时不会触发 Jekyll 构建。
-- **GitHub Pages 对私有仓库需要 GitHub Pro 及以上；免费账号需将仓库设为公开后才能开启 Pages。** 开启后访问地址为 `https://bobbywb.github.io/Huaruipage/`。
-- 站点内全部链接为相对路径，放在仓库根目录即可直接访问。
+- 站点托管在 **GitHub Pages**：仓库 `bobbywb/Huaruipage` 的 `main` 分支根目录，推送即自动发布。
+- 自定义域名：**`https://i-huarui.com/`**（`CNAME` 文件即域名绑定记录，请勿删除；`www.i-huarui.com` 301 跳转到主域名）。
+- 站点内全部链接为相对路径，放在仓库根目录即可直接访问；已包含 `.nojekyll`，不会触发 Jekyll 构建。
+- `robots.txt` 与 `sitemap.xml` 已按正式域名生成。
+
+### DNS 记录（DNSPod，域名 `i-huarui.com` 当前解析商）
+
+| 主机记录 | 类型 | 记录值 | 说明 |
+| --- | --- | --- | --- |
+| `@` | A | `185.199.108.153` | GitHub Pages（共 4 条，见下） |
+| `@` | A | `185.199.109.153` | |
+| `@` | A | `185.199.110.153` | |
+| `@` | A | `185.199.111.153` | |
+| `www` | CNAME | `bobbywb.github.io` | 跳转到 i-huarui.com |
+
+- 两条 MX 记录（`mxbiz1.qq.com` / `mxbiz2.qq.com`，腾讯企业邮）**保持不动**；在根域名添加 A 记录不影响邮箱收发。
+- 根域名不要添加 CNAME（会与 MX / NS 冲突），根域名只用 A 记录。
+- DNS 生效后在仓库 Settings → Pages 勾选 **Enforce HTTPS**（或通过 API 设置 `https_enforced`）。
 
 ## 内容口径
 

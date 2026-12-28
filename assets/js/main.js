@@ -552,3 +552,39 @@
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 })();
+
+/* ---------- Product catalog lightbox ---------- */
+(function () {
+  var lb = document.querySelector("#lightbox");
+  if (!lb) return;
+  var lbImg = lb.querySelector(".lightbox-img");
+  var lbTitle = lb.querySelector(".lightbox-title");
+  var lbClose = lb.querySelector(".lightbox-close");
+  var trigger = null;
+
+  function closeLb() {
+    lb.classList.remove("is-open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (trigger) trigger.focus();
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var src = btn.getAttribute("data-lightbox");
+      var title = btn.getAttribute("data-lightbox-title") || "产品图";
+      lbImg.src = src;
+      lbImg.alt = title;
+      lbTitle.textContent = title;
+      lb.classList.add("is-open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      trigger = btn;
+      if (lbClose) lbClose.focus();
+    });
+  });
+  if (lbClose) lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb.classList.contains("is-open")) closeLb();
+  });
+})();

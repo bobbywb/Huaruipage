@@ -2936,7 +2936,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .about-mosaic .am-a { position: absolute; left: 0; top: 0; width: 62%; height: 62%; border-radius: 24px; overflow: hidden; border: 1px solid var(--line-d-strong); box-shadow: 0 36px 60px -34px rgba(0, 0, 0, 0.8); }
 .about-mosaic .am-b { position: absolute; right: 0; top: 20%; width: 44%; height: 47%; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 36px 60px -34px rgba(0, 0, 0, 0.85); }
 .about-mosaic .am-c { position: absolute; left: 14%; bottom: 0; width: 46%; height: 30%; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 36px 60px -34px rgba(0, 0, 0, 0.85); }
-.about-mosaic .am-a img, .about-mosaic .am-b img, .about-mosaic .am-c img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.66) contrast(1.06) brightness(0.8); transition: transform 1.2s var(--ease); }
+.about-mosaic .am-a img, .about-mosaic .am-b img, .about-mosaic .am-c img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.84) contrast(1.04) brightness(0.9); transition: transform 1.2s var(--ease); }
 .about-mosaic > div:hover img { transform: scale(1.04); }
 .about-mosaic .am-a::after, .about-mosaic .am-b::after, .about-mosaic .am-c::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6, 17, 15, 0.6) 100%); pointer-events: none; }
 .about-mosaic .am-label { position: absolute; left: 16px; bottom: 14px; z-index: 2; font-family: var(--font-latin); font-size: 8.5px; font-weight: 700; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.75); }

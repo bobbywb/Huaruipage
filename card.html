@@ -84,8 +84,8 @@
     .dc-sec-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .dc-p { font-size: 14px; line-height: 1.95; color: #4d5754; margin: 0; }
     .dc-p + .dc-p { margin-top: 12px; }
-    .dc-video { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 8px; overflow: hidden; margin-top: 16px; }
-    .dc-video video { width: 100%; height: 100%; object-fit: contain; background: var(--ink); }
+    .dc-video { width: 100%; aspect-ratio: 16 / 10; background: var(--ink); border-radius: 8px; overflow: hidden; margin-top: 16px; }
+    .dc-video img { width: 100%; height: 100%; object-fit: cover; }
     .dc-ind-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .dc-ind { font-size: 12.5px; color: #3b4643; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
     .dc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -196,7 +196,7 @@
       <div class="dc-sec-h"><em>Profile</em><h2>了解TA</h2></div>
       <p class="dc-p">王波，高级工程师。欢迎围绕算力液冷、智能单元装备、自动化产线及焊接软件开展技术交流与项目对接。</p>
       <div class="dc-video">
-        <video src="assets/video/hydraulic-project.mp4" poster="assets/img/video-poster.webp" controls playsinline preload="metadata"></video>
+        <img src="assets/img/liquid-cooling-plant.webp" alt="算力中心液冷换热机组与供回液管路示意" loading="lazy" width="1080" height="675">
       </div>
     </section>
 

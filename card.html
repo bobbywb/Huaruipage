@@ -20,26 +20,34 @@
     :root {
       --ink: #06110f;
       --ink-2: #0a1a17;
-      --teal: #0b9c94;
+      --teal: #087f78;
       --teal-deep: #07635e;
       --mint: #6fe3d4;
       --ivory: #f3f1ea;
       --line: #e6e9e8;
-      --text: #333b39;
-      --muted: #767f7c;
-      --soft: #9aa3a0;
+      --text: #293532;
+      --muted: #5f6f6a;
+      --soft: #73817c;
       --bg: #f2f3f5;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 20px 48px -34px rgba(6,17,15,.34);
       --sans: "Noto Sans SC", "Microsoft YaHei", sans-serif;
       --serif: "Noto Serif SC", "Songti SC", serif;
       --latin: "Manrope", sans-serif;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.75; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     img, video { display: block; max-width: 100%; }
     svg { width: 18px; height: 18px; fill: currentColor; flex: 0 0 18px; }
+    :focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 4px; border-radius: 4px; }
+    .dc-top :focus-visible, .dc-float :focus-visible, .dc-modal :focus-visible { outline-color: #166a63; }
+    .skip-link { position: fixed; top: -70px; left: 16px; z-index: 200; padding: 11px 16px; border-radius: 10px; background: var(--mint); color: var(--ink); font-weight: 600; transition: top .25s ease; }
+    .skip-link:focus { top: 12px; }
 
     .dc-page { width: 100%; max-width: 500px; margin: 0 auto; min-height: 100vh; background: #fff; box-shadow: 0 0 40px rgba(6,17,15,.08); position: relative; padding-bottom: 76px; }
 
@@ -47,7 +55,7 @@
     .dc-top { position: relative; background: var(--ink); padding: 22px 16px 26px; overflow: hidden; }
     .dc-top-bg { position: absolute; inset: 0; background: url("assets/img/catalog/andritz-line-overview.webp") center center / cover no-repeat; opacity: .34; }
     .dc-top-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,17,15,.52) 0%, rgba(6,17,15,.88) 100%); }
-    .dc-card { position: relative; z-index: 2; background: rgba(255,255,255,.96); border-radius: 15px; padding: 22px 20px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .dc-card { position: relative; z-index: 2; background: rgba(255,255,255,.96); border-radius: var(--radius-md); padding: 22px 20px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
     .dc-id { display: flex; align-items: center; gap: 14px; }
     .dc-avatar { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 12px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
     .dc-avatar img { width: 42px; height: 42px; object-fit: contain; }
@@ -63,20 +71,20 @@
 
     /* 快捷按钮 */
     .dc-quick { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-    .dc-qbtn { background: rgba(255,255,255,.96); border: 0; border-radius: 10px; padding: 12px 4px 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #24302d; font-size: 12px; transition: transform .18s ease, background .18s ease; }
-    .dc-qbtn:hover { background: #fff; transform: translateY(-2px); }
+    .dc-qbtn { min-height: 48px; background: rgba(255,255,255,.96); border: 0; border-radius: 10px; padding: 12px 4px 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #24302d; font-size: 12px; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .dc-qbtn:hover, .dc-qbtn:focus-visible { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(6,17,15,.45); }
     .dc-qbtn svg { width: 21px; height: 21px; flex: 0 0 21px; color: var(--teal-deep); }
     .dc-qbtn span { white-space: nowrap; }
 
     /* ---------- 吸顶页内导航 ---------- */
     .dc-menu { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; overflow-x: auto; scrollbar-width: none; }
     .dc-menu::-webkit-scrollbar { display: none; }
-    .dc-menu a { flex: 1 0 auto; text-align: center; padding: 14px 12px; font-size: 13px; color: var(--muted); position: relative; white-space: nowrap; }
+    .dc-menu a { flex: 1 0 auto; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 12px; font-size: 13px; color: var(--muted); position: relative; white-space: nowrap; }
     .dc-menu a.is-active { color: var(--ink); font-weight: 600; }
     .dc-menu a.is-active::after { content: ""; position: absolute; left: 26%; right: 26%; bottom: 0; height: 2px; background: var(--teal); }
 
     /* ---------- 内容区块 ---------- */
-    .dc-sec { padding: 32px 20px; border-bottom: 1px solid #f0f1f0; }
+    .dc-sec { padding: 32px 20px; border-bottom: 1px solid #f0f1f0; scroll-margin-top: 52px; }
     .dc-sec.alt { background: #fafaf8; }
     .dc-sec-h { display: flex; align-items: baseline; gap: 9px; margin-bottom: 18px; }
     .dc-sec-h em { font-style: normal; font-family: var(--latin); font-size: 10.5px; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; }
@@ -89,14 +97,16 @@
     .dc-ind-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .dc-ind { font-size: 12.5px; color: #3b4643; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
     .dc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .dc-pcard { display: block; border: 1px solid var(--line); background: #fff; border-radius: 8px; overflow: hidden; }
+    .dc-pcard { display: block; border: 1px solid var(--line); background: #fff; border-radius: var(--radius-sm); overflow: hidden; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .dc-pcard:hover, .dc-pcard:focus-visible { transform: translateY(-3px); border-color: rgba(8,127,120,.42); box-shadow: var(--shadow-card); }
     .dc-pcard .im { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
     .dc-pcard .im img { width: 100%; height: 100%; object-fit: cover; }
     .dc-pcard .im img.fit-contain { object-fit: contain; padding: 8px; }
     .dc-pcard .tx { padding: 10px 10px 12px; }
     .dc-pcard b { display: block; font-size: 13px; line-height: 1.45; color: var(--ink); font-weight: 600; }
     .dc-pcard small { display: block; font-size: 11px; line-height: 1.55; color: var(--soft); margin-top: 4px; font-family: var(--latin); letter-spacing: .6px; }
-    .dc-cert { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; cursor: zoom-in; }
+    .dc-cert { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; cursor: zoom-in; transition: border-color .25s ease, box-shadow .25s ease; }
+    .dc-cert:hover, .dc-cert:focus-visible { border-color: rgba(8,127,120,.45); box-shadow: var(--shadow-card); }
     .dc-cert img { width: 96px; height: 134px; object-fit: contain; background: #fafaf7; flex: 0 0 96px; }
     .dc-cert b { display: block; font-size: 14px; color: var(--ink); line-height: 1.5; }
     .dc-cert small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.7; margin-top: 6px; }
@@ -104,7 +114,7 @@
 
     /* ---------- 底部悬浮条 ---------- */
     .dc-float { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 500px; z-index: 40; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); padding: 11px 16px; display: flex; gap: 10px; box-shadow: 0 -6px 24px rgba(6,17,15,.08); }
-    .dc-float a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; height: 42px; border-radius: 6px; font-size: 13.5px; }
+    .dc-float a, .dc-float .to-share { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border-radius: 6px; font-size: 13.5px; }
     .dc-float .to-site { background: var(--ink); color: #fff; }
     .dc-float .to-site:hover { background: #0f2f29; }
     .dc-float .to-share { border: 1px solid rgba(6,17,15,.25); color: var(--ink); }
@@ -114,20 +124,25 @@
     .dc-modal { position: fixed; inset: 0; z-index: 99; background: rgba(6,17,15,.6); display: none; align-items: center; justify-content: center; padding: 20px; }
     .dc-modal.is-open { display: flex; }
     .dc-modal-box { width: 100%; max-width: 320px; background: #fff; border-radius: 14px; padding: 26px 22px 22px; text-align: center; position: relative; }
-    .dc-modal-close { position: absolute; right: 12px; top: 10px; width: 32px; height: 32px; border: 0; background: none; color: #8a9491; font-size: 22px; line-height: 1; }
+    .dc-modal-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #66736f; font-size: 24px; line-height: 1; }
     .dc-modal-box h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 6px; color: var(--ink); }
     .dc-modal-box p { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.6; }
     .dc-qr { width: 190px; height: 190px; margin: 0 auto 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
     .dc-qr img { width: 100%; height: 100%; object-fit: contain; }
     .dc-modal-actions { display: flex; gap: 10px; }
-    .dc-modal-actions button { flex: 1; height: 40px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--ink); }
+    .dc-modal-actions button { flex: 1; min-height: 44px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--ink); }
     .dc-modal-actions button.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
     .dc-toast { min-height: 18px; font-size: 12px; color: var(--teal-deep); margin-top: 10px; }
     .dc-cert-view { max-width: 420px; }
     .dc-cert-view img { width: 100%; max-height: 76vh; object-fit: contain; margin: 0 auto; display: block; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div class="dc-page">
 
   <!-- 顶部数字名片 -->
@@ -162,7 +177,7 @@
     </div>
 
     <div class="dc-quick">
-      <button class="dc-qbtn" type="button" id="btnShare">
+      <button class="dc-qbtn" type="button" id="btnShare" aria-haspopup="dialog" aria-controls="shareModal">
         <svg viewBox="0 0 1171 1024" aria-hidden="true"><path d="M502.238 1024l142.189-194.321-142.189-40.962V1024zM0 566.714L403.968 689.088 901.485 266.66 515.916 721.68l431.91 133.42L1170.286 0 0 566.714z"/></svg>
         <span>发名片</span>
       </button>
@@ -183,17 +198,17 @@
 
   <!-- 吸顶导航 -->
   <nav class="dc-menu" aria-label="名片页内导航">
-    <a href="#know" class="is-active">了解TA</a>
+    <a href="#know" class="is-active" aria-current="location">业务简介</a>
     <a href="#industry">服务行业</a>
     <a href="#products">产品方案</a>
     <a href="#company">关于我们</a>
     <a href="#cert">资质证书</a>
   </nav>
 
-  <main>
-    <!-- 了解TA -->
+  <main id="main">
+    <!-- 业务简介 -->
     <section class="dc-sec" id="know">
-      <div class="dc-sec-h"><em>Profile</em><h2>了解TA</h2></div>
+      <div class="dc-sec-h"><em>Profile</em><h2>业务简介</h2></div>
       <p class="dc-p">王波，高级工程师。欢迎围绕算力液冷、智能单元装备、自动化产线及焊接软件开展技术交流与项目对接。</p>
       <div class="dc-video">
         <img src="assets/img/liquid-cooling-plant.webp" alt="算力中心液冷换热机组与供回液管路示意" loading="lazy" width="1080" height="675">
@@ -239,13 +254,13 @@
     <section class="dc-sec alt" id="company">
       <div class="dc-sec-h"><em>About Us</em><h2>关于我们</h2></div>
       <p class="dc-p">广东中科华瑞智能科技有限公司，是智能产品与行业智能制造解决方案提供商，致力于打造新一代 AI 赋能的智能制造系统解决方案，助力企业提质、降本、增效，引领智能制造新方向。团队的智能产品与智能制造解决方案，已经在航空航天、中国航发、兵器工业、石油化工、轨道车辆、船舶海工、汽车部件、造纸机械、承压容器等多个领域落地应用，获得行业客户广泛好评。</p>
-      <p class="dc-p">公司围绕「液冷业务」与「智能制造业务」两大主线开展业务：以流体工程、智能装备与数字化技术为支撑，提供算力中心液冷产品与技术服务，以及智能单元装备、工业机械自动化产线及其配套装备、焊接离线编程及自适应软件；具体成熟度、参数与交付范围以项目评估与技术协议为准。</p>
+      <p class="dc-p">公司围绕「算力液冷」与「智能制造」两大主线开展业务：以流体工程、智能装备与数字化技术为支撑，提供算力中心液冷产品与技术服务，以及智能单元装备、工业机械自动化产线及其配套装备、焊接离线编程及自适应软件；具体成熟度、参数与交付范围以项目评估与技术协议为准。</p>
     </section>
 
     <!-- 资质证书 -->
     <section class="dc-sec" id="cert">
       <div class="dc-sec-h"><em>Certification</em><h2>资质证书</h2></div>
-      <div class="dc-cert" id="certOpen" role="button" tabindex="0" aria-label="放大查看 ISO 9001:2015 证书">
+      <div class="dc-cert" id="certOpen" role="button" tabindex="0" aria-label="放大查看 ISO 9001:2015 证书" aria-haspopup="dialog" aria-controls="certModal">
         <img src="assets/img/catalog/iso9001-cert.webp" alt="ISO 9001:2015 质量管理体系认证证书" loading="lazy" width="1012" height="1432">
         <div>
           <b>ISO 9001:2015 质量管理体系认证</b>
@@ -259,14 +274,14 @@
   <!-- 底部悬浮 -->
   <div class="dc-float">
     <a class="to-site" href="index.html">去官网</a>
-    <button class="to-share" type="button" id="btnShare2">
+    <button class="to-share" type="button" id="btnShare2" aria-haspopup="dialog" aria-controls="shareModal">
       <svg viewBox="0 0 1171 1024" aria-hidden="true"><path d="M502.238 1024l142.189-194.321-142.189-40.962V1024zM0 566.714L403.968 689.088 901.485 266.66 515.916 721.68l431.91 133.42L1170.286 0 0 566.714z"/></svg>
       发名片
     </button>
   </div>
 
   <!-- 分享弹窗 -->
-  <div class="dc-modal" id="shareModal" role="dialog" aria-modal="true" aria-label="分享电子名片">
+  <div class="dc-modal" id="shareModal" role="dialog" aria-modal="true" aria-label="分享电子名片" aria-hidden="true" hidden>
     <div class="dc-modal-box">
       <button class="dc-modal-close" type="button" data-close aria-label="关闭">×</button>
       <h3>分享电子名片</h3>
@@ -281,7 +296,7 @@
   </div>
 
   <!-- 证书放大 -->
-  <div class="dc-modal" id="certModal" role="dialog" aria-modal="true" aria-label="ISO 9001 证书大图">
+  <div class="dc-modal" id="certModal" role="dialog" aria-modal="true" aria-label="ISO 9001 证书大图" aria-hidden="true" hidden>
     <div class="dc-modal-box dc-cert-view">
       <button class="dc-modal-close" type="button" data-close aria-label="关闭">×</button>
       <img src="assets/img/catalog/iso9001-cert.webp" alt="ISO 9001:2015 质量管理体系认证证书大图">
@@ -310,15 +325,38 @@
   var shareModal = document.getElementById('shareModal');
   var certModal = document.getElementById('certModal');
   var shareToast = document.getElementById('shareToast');
-  function openModal(m) { m.classList.add('is-open'); }
-  function closeModal(m) { m.classList.remove('is-open'); }
+  var modalReturnFocus = null;
+  function getFocusable(m) {
+    return Array.prototype.slice.call(m.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'));
+  }
+  function hasOpenModal() { return !!document.querySelector('.dc-modal.is-open'); }
+  function openModal(m, trigger) {
+    if (!m) return;
+    modalReturnFocus = trigger || document.activeElement;
+    m.hidden = false;
+    m.setAttribute('aria-hidden', 'false');
+    m.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = m.querySelector('[data-close]');
+    if (closeBtn) window.requestAnimationFrame(function () { closeBtn.focus({ preventScroll: true }); });
+  }
+  function closeModal(m, restoreFocus) {
+    if (!m) return;
+    m.classList.remove('is-open');
+    m.setAttribute('aria-hidden', 'true');
+    m.hidden = true;
+    if (!hasOpenModal()) document.body.style.overflow = '';
+    if (restoreFocus && modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+      modalReturnFocus.focus({ preventScroll: true });
+    }
+  }
 
-  function openShare() {
-    openModal(shareModal);
+  function openShare(trigger) {
+    openModal(shareModal, trigger);
     shareToast.textContent = '';
   }
-  document.getElementById('btnShare').addEventListener('click', openShare);
-  document.getElementById('btnShare2').addEventListener('click', openShare);
+  document.getElementById('btnShare').addEventListener('click', function () { openShare(this); });
+  document.getElementById('btnShare2').addEventListener('click', function () { openShare(this); });
 
   document.getElementById('btnCopyLink').addEventListener('click', function () {
     var url = location.href.split('#')[0];
@@ -344,42 +382,71 @@
     a.href = url; a.download = '王波-中科华瑞.vcf';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    openShare();
+    openModal(shareModal, document.getElementById('btnVcf'));
     shareToast.textContent = '已下载通讯录文件（.vcf）';
   });
 
   var certOpen = document.getElementById('certOpen');
-  certOpen.addEventListener('click', function () { openModal(certModal); });
-  certOpen.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(certModal); } });
+  certOpen.addEventListener('click', function () { openModal(certModal, certOpen); });
+  certOpen.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(certModal, certOpen); } });
 
   var modals = document.querySelectorAll('.dc-modal');
   for (var i = 0; i < modals.length; i++) {
     (function (m) {
       var closeBtn = m.querySelector('[data-close]');
-      if (closeBtn) closeBtn.addEventListener('click', function () { closeModal(m); });
-      m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { closeModal(m, true); });
+      m.addEventListener('click', function (e) { if (e.target === m) closeModal(m, true); });
     })(modals[i]);
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { for (var i = 0; i < modals.length; i++) closeModal(modals[i]); }
+    var activeModal = document.querySelector('.dc-modal.is-open');
+    if (!activeModal) return;
+    if (e.key === 'Escape') {
+      closeModal(activeModal, true);
+      return;
+    }
+    if (e.key === 'Tab') {
+      var items = getFocusable(activeModal);
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
   });
 
   var menuLinks = document.querySelectorAll('.dc-menu a');
   function setActive(id) {
     for (var i = 0; i < menuLinks.length; i++) {
       var on = menuLinks[i].getAttribute('href') === '#' + id;
-      if (on) menuLinks[i].classList.add('is-active'); else menuLinks[i].classList.remove('is-active');
+      if (on) {
+        menuLinks[i].classList.add('is-active');
+        menuLinks[i].setAttribute('aria-current', 'location');
+      } else {
+        menuLinks[i].classList.remove('is-active');
+        menuLinks[i].removeAttribute('aria-current');
+      }
     }
   }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) setActive(entries[i].target.id);
-      }
-    }, { rootMargin: '-25% 0px -65% 0px' });
-    var sections = document.querySelectorAll('main section[id]');
-    for (var j = 0; j < sections.length; j++) io.observe(sections[j]);
+  var sections = document.querySelectorAll('main section[id]');
+  function updateMenu() {
+    if (!sections.length) return;
+    var threshold = window.pageYOffset + window.innerHeight * 0.35;
+    var active = sections[0];
+    for (var j = 0; j < sections.length; j++) {
+      if (sections[j].offsetTop <= threshold) active = sections[j];
+    }
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
+      active = sections[sections.length - 1];
+    }
+    setActive(active.id);
   }
+  window.addEventListener('scroll', updateMenu, { passive: true });
+  window.addEventListener('resize', updateMenu);
+  updateMenu();
 })();
 </script>
 </body>

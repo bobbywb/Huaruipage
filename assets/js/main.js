@@ -50,9 +50,11 @@
   /* ---------- Mobile navigation ---------- */
   var menuToggle = $(".menu-toggle");
   var mobileNav = $("#mobileNav");
+  var menuReturnFocus = null;
 
-  function setMenu(open) {
+  function setMenu(open, restoreFocus) {
     if (!menuToggle || !mobileNav) return;
+    if (open) menuReturnFocus = menuToggle;
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
     mobileNav.classList.toggle("is-open", open);
@@ -61,6 +63,8 @@
     if (open) {
       var first = $("a", mobileNav);
       if (first) first.focus({ preventScroll: true });
+    } else if (restoreFocus && menuReturnFocus && typeof menuReturnFocus.focus === "function") {
+      menuReturnFocus.focus({ preventScroll: true });
     }
   }
 
@@ -73,8 +77,20 @@
     });
     doc.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
-        setMenu(false);
-        menuToggle.focus();
+        setMenu(false, true);
+      }
+      if (e.key === "Tab" && mobileNav.classList.contains("is-open")) {
+        var items = $$("a[href], button:not([disabled])", mobileNav);
+        if (!items.length) return;
+        var firstItem = items[0];
+        var lastItem = items[items.length - 1];
+        if (e.shiftKey && doc.activeElement === firstItem) {
+          e.preventDefault();
+          lastItem.focus();
+        } else if (!e.shiftKey && doc.activeElement === lastItem) {
+          e.preventDefault();
+          firstItem.focus();
+        }
       }
     });
     window.addEventListener("resize", function () {
@@ -227,17 +243,25 @@
     }).filter(function (item) { return item.el; });
 
     var spy = function () {
-      var pos = (window.pageYOffset || root.scrollTop || 0) + 160;
+      if (!subSections.length) return;
+      var headOffset = (header ? header.getBoundingClientRect().height : 86) +
+        (subnav ? subnav.getBoundingClientRect().height : 0) + 20;
       var active = subSections[0];
       subSections.forEach(function (item) {
-        if (item.el.offsetTop <= pos) active = item;
+        if (item.el.getBoundingClientRect().top <= headOffset) active = item;
       });
       // if near bottom, activate last
       if (window.innerHeight + window.pageYOffset >= doc.documentElement.scrollHeight - 4) {
         active = subSections[subSections.length - 1];
       }
-      subLinks.forEach(function (l) { l.classList.remove("is-active"); });
-      if (active) active.link.classList.add("is-active");
+      subLinks.forEach(function (l) {
+        l.classList.remove("is-active");
+        l.removeAttribute("aria-current");
+      });
+      if (active) {
+        active.link.classList.add("is-active");
+        active.link.setAttribute("aria-current", "location");
+      }
     };
     window.addEventListener("scroll", spy, { passive: true });
     window.addEventListener("resize", spy);
@@ -305,7 +329,11 @@
       wrap.classList.add("has-error");
       field.setAttribute("aria-invalid", "true");
       var err = $(".field-error", wrap);
-      if (err) err.textContent = msg;
+      if (err) {
+        err.textContent = msg;
+        if (!err.id) err.id = field.id + "-error";
+        field.setAttribute("aria-describedby", err.id);
+      }
     }
 
     function clearError(field) {
@@ -313,6 +341,10 @@
       if (!wrap) return;
       wrap.classList.remove("has-error");
       field.removeAttribute("aria-invalid");
+      var err = $(".field-error", wrap);
+      if (err && err.id && field.getAttribute("aria-describedby") === err.id) {
+        field.removeAttribute("aria-describedby");
+      }
     }
 
     function validateField(field) {
@@ -340,6 +372,7 @@
       if (name === "consent" && !field.checked) {
         var consentWrap = field.closest(".form-consent");
         if (consentWrap) consentWrap.classList.add("has-error");
+        field.setAttribute("aria-invalid", "true");
         return false;
       }
       return true;
@@ -347,6 +380,7 @@
 
     function hideResult() {
       if (resultEl) resultEl.hidden = true;
+      if (submitBtn) submitBtn.classList.remove("is-done");
     }
 
     $$("input, select, textarea", form).forEach(function (field) {
@@ -354,6 +388,7 @@
         field.addEventListener("change", function () {
           var wrap = field.closest(".form-consent");
           if (wrap) wrap.classList.remove("has-error");
+          field.removeAttribute("aria-invalid");
           hideResult();
         });
         return;
@@ -380,7 +415,7 @@
         message: $('[name="message"]', form).value.trim()
       };
       var pageName = doc.body.getAttribute("data-page") || "home";
-      var pageLabel = pageName === "liquid" ? "液冷业务页" : pageName === "manufacturing" ? "智能制造页" : pageName === "about" ? "关于我们页" : "首页";
+      var pageLabel = pageName === "liquid" ? "算力液冷页" : pageName === "manufacturing" ? "智能制造页" : pageName === "about" ? "关于我们页" : "首页";
       var subject = "【官网咨询】" + data.direction + " - " + data.name + (data.company ? " / " + data.company : "");
       var bodyLines = [
         "您好，华瑞团队：",
@@ -561,30 +596,68 @@
   var lbTitle = lb.querySelector(".lightbox-title");
   var lbClose = lb.querySelector(".lightbox-close");
   var trigger = null;
+  lb.hidden = true;
+
+  function lightboxItems() {
+    return Array.prototype.slice.call(lb.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'));
+  }
 
   function closeLb() {
     lb.classList.remove("is-open");
     lb.setAttribute("aria-hidden", "true");
+    lb.hidden = true;
     document.body.style.overflow = "";
     if (trigger) trigger.focus();
   }
   Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]")).forEach(function (btn) {
+    if (!/^(A|BUTTON)$/.test(btn.tagName) && !btn.hasAttribute("role")) {
+      var initialTitle = btn.getAttribute("data-lightbox-title") || "图片";
+      btn.setAttribute("role", "button");
+      btn.setAttribute("tabindex", "0");
+      btn.setAttribute("aria-label", "查看大图：" + initialTitle);
+    }
     btn.addEventListener("click", function () {
       var src = btn.getAttribute("data-lightbox");
       var title = btn.getAttribute("data-lightbox-title") || "产品图";
       lbImg.src = src;
       lbImg.alt = title;
       lbTitle.textContent = title;
+      lb.hidden = false;
       lb.classList.add("is-open");
       lb.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       trigger = btn;
       if (lbClose) lbClose.focus();
     });
+    if (!/^(A|BUTTON)$/.test(btn.tagName)) {
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    }
   });
   if (lbClose) lbClose.addEventListener("click", closeLb);
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && lb.classList.contains("is-open")) closeLb();
+    if (!lb.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
+      closeLb();
+      return;
+    }
+    if (e.key === "Tab") {
+      var items = lightboxItems();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 })();
